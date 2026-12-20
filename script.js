@@ -10,7 +10,7 @@ window.JV_SITE_CONFIG = Object.freeze({
   const endpoint = String(window.JV_SITE_CONFIG?.formEndpoint || '').trim();
   const button = form.querySelector('button[type="submit"]');
   const status = form.querySelector('.contact-form-status');
-  const originalButtonText = button?.textContent || 'Request Estimate';
+  const originalButtonText = button?.textContent || 'Request an Estimate';
 
   let pending = false;
   let timeoutId = 0;
