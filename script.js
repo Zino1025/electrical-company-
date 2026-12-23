@@ -172,6 +172,15 @@ window.JV_SITE_CONFIG = Object.freeze({
     }
   });
 
+  // The lead email only shows the standard fields, so when the optional SMS box is
+  // checked, also record the consent in the project details that are sent.
+  form.addEventListener('formdata', (event) => {
+    if (!event.formData.has('sms_consent')) return;
+    const note = '\n\n[SMS consent: YES - sms_consent=1]';
+    const details = String(event.formData.get('projectDetails') || '');
+    event.formData.set('projectDetails', details.slice(0, 2500 - note.length - 20) + note);
+  });
+
   form.addEventListener('submit', (event) => {
     setStatus('');
 
